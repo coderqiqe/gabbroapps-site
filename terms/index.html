@@ -48,7 +48,7 @@
 
   <h2>7. Atlassian platform quotas and limits</h2>
   <p>The App runs on Atlassian Forge. Atlassian applies platform quotas and limits to Forge apps, such as limits on invocations, run time, storage, and scheduled triggers, and rate limits on Jira and other Atlassian APIs (<a href="https://developer.atlassian.com/platform/forge/platform-quotas-and-limits/">Forge platform quotas and limits</a>). We do not control these limits.</p>
-  <p>When a limit is reached, the App may process changes more slowly, a sync may fail, or some versions or components may not be copied to every target project. Atlassian may also throttle or suspend an app that exceeds platform limits, and the App would stop syncing while that lasts. These effects are more likely on sites with many projects, many sync rules, or many changes at once. If you see a missing or late sync, please contact us.</p>
+  <p>When a limit is reached, the App may process changes more slowly, a sync may fail, or some versions or components may not be copied to every target project. Atlassian may also throttle or suspend an app that exceeds platform limits, and the App would stop syncing while that lasts. These effects are more likely on sites with many projects, many sync rules, or many changes at once. For source projects with more than 3,000 versions and components, a dry run may show some target projects as pending instead of previewing them, and a confirmed sync runs in the background and can take longer to finish. If you see a missing or late sync, please contact us.</p>
 
   <h2>8. Support</h2>
   <p>We provide support by email as described on our <a href="../support/">Support page</a>.</p>
@@ -57,7 +57,7 @@
   <p>We own the App and all rights in it, except your data and the parts that belong to Atlassian or other third parties. If you send us ideas or feedback, we may use them without any obligation to you.</p>
 
   <h2>10. Your responsibility for sync rules</h2>
-  <p>The App creates and changes versions and components in the target projects that your Jira administrators choose, and it can copy deletions when a rule is set to do so. Please review your sync rules before you turn them on, and test them on a project you can afford to change.</p>
+  <p>The App creates and changes versions and components in the target projects that your Jira administrators choose, and it can copy deletions when a rule is set to do so. A new rule is paused when it is saved: saving it does not change any target project until an administrator runs a dry run and confirms the sync, or turns the rule on. Please review your sync rules before you turn them on, and test them on a project you can afford to change.</p>
 
   <h2>11. Disclaimer</h2>
   <p>To the maximum extent permitted by law, the App is provided "as is" and "as available", without warranties of any kind, express or implied, including warranties of merchantability, fitness for a particular purpose, and non-infringement. We do not promise that the App will be uninterrupted or error-free.</p>

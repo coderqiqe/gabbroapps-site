@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Switching to Gabbro · Gabbro Apps</title>
+<link rel="preload" href="../assets/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -11,10 +12,10 @@
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a class="brand" href="../"><img class="logo" src="../assets/logo.svg" width="34" height="36" alt="">Gabbro Apps</a>
-  <nav><a href="../docs/">Docs</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../support/">Support</a></nav>
+  <a class="brand" href="../"><picture><source srcset="../assets/logo-on-dark.svg" media="(prefers-color-scheme: dark)"><img class="logo" src="../assets/logo.svg" width="26" height="28" alt=""></picture>Gabbro Apps</a>
+  <nav aria-label="Main"><a href="../docs/">Docs</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../support/">Support</a></nav>
 </div></header>
-<main><div class="wrap">
+<main class="prose"><div class="wrap">
   <h1>Switching to Gabbro: Version &amp; Component Sync for Jira</h1>
   <p class="lead">Gabbro copies versions and components from one master Jira project to up to 50 target projects. This guide shows how to move to it from another app, from Jira Automation, or from manual work.</p>
   <p>New rules start paused, so nothing changes in your target projects until you review a rule and turn it on.</p>
@@ -66,8 +67,11 @@
   <p>Email <a href="mailto:support@gabbroapps.com">support@gabbroapps.com</a>, every day from 9:00 to 20:00 Mexico City time. We answer in English and Spanish. See also our <a href="../terms/">Terms of Use</a>.</p>
 </div></main>
 <footer class="site"><div class="wrap">
-  <p>© 2026 Gabbro Apps · <a href="../docs/">Docs</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../security/">Security</a> · <a href="../switching/">Switching</a> · <a href="../support/">Support</a></p>
-  <p>Atlassian and Jira are trademarks of Atlassian Pty Ltd. Gabbro Apps is an independent developer and is not affiliated with or endorsed by Atlassian.</p>
+  <div class="row">
+    <p class="copy"><picture><source srcset="../assets/logo-on-dark.svg" media="(prefers-color-scheme: dark)"><img class="mark" src="../assets/logo.svg" width="15" height="16" alt=""></picture>© 2026 Gabbro Apps</p>
+    <nav aria-label="Footer"><a href="../docs/">Docs</a> <a href="../privacy/">Privacy</a> <a href="../terms/">Terms</a> <a href="../security/">Security</a> <a href="../switching/">Switching</a> <a href="../support/">Support</a></nav>
+  </div>
+  <p class="legal">Atlassian and Jira are trademarks of Atlassian Pty Ltd. Gabbro Apps is an independent developer and is not affiliated with or endorsed by Atlassian.</p>
 </div></footer>
 </body>
 </html>

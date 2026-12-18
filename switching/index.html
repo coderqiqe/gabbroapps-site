@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switching to Gabbro · Gabbro Apps</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><img class="logo" src="../assets/logo.svg" width="34" height="36" alt="">Gabbro Apps</a>
+  <nav><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../support/">Support</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>Switching to Gabbro: Version &amp; Component Sync for Jira</h1>
+  <p class="lead">Gabbro copies versions and components from one master Jira project to up to 50 target projects. This guide shows how to move to it from another app, from Jira Automation, or from manual work.</p>
+  <p>New rules start paused, so nothing changes in your target projects until you review a rule and turn it on.</p>
+
+  <h2>Moving from another sync app</h2>
+
+  <h3>If your current app is built on Atlassian Connect</h3>
+  <p>Atlassian Connect, an older framework for cloud apps, reaches end of support on January 31, 2027. Atlassian says installed Connect apps won't stop working automatically on that date, but only critical security issues will be fixed, and Connect features may change or be removed with less notice. To see which of your apps use Connect, Atlassian suggests looking for the LEGACY tag in Atlassian Administration (<a href="https://support.atlassian.com/organization-administration/docs/prepare-your-apps-for-connect-end-of-support/">Prepare your apps for Connect end of support</a>).</p>
+  <p>Gabbro is built on Atlassian Forge. It makes no connections to external services and keeps its data in Atlassian's own storage.</p>
+
+  <h3>Preview before anything changes</h3>
+  <ul>
+    <li><strong>New rules start paused.</strong> Saving a rule never changes your target projects.</li>
+    <li><strong>Preflight and dry run first.</strong> Before you turn a rule on, Gabbro checks the target projects and shows what it would change, without changing anything. A dry run lists up to 200 actions per target, plus totals.</li>
+    <li><strong>No duplicates by name.</strong> If a target already has an item with the same name, Gabbro blocks that copy and reports it in the activity log.</li>
+    <li><strong>Deletions are off by default.</strong> When you turn them on, Gabbro deletes only items it linked itself, never other versions or components in your targets.</li>
+  </ul>
+
+  <h3>Steps</h3>
+  <ol>
+    <li>Install Gabbro from the Atlassian Marketplace. It works while your site has an active license for it.</li>
+    <li>Turn off syncing in your current app for the projects you're moving, so two apps don't write to the same projects.</li>
+    <li>Create a rule with the same master and target projects. You can filter by name with <code>*</code> and <code>?</code>, for example <code>v2.*</code>. A rule's master project can't be changed later; for another master, create a new rule.</li>
+    <li>Review the preflight check and the dry run, including any blocked name clashes.</li>
+    <li>When the result looks right, turn the rule on.</li>
+    <li>When you're happy with the result, uninstall your previous app.</li>
+  </ol>
+
+  <h2>Replacing Jira Automation rules</h2>
+  <p>If you keep versions in sync with Jira Automation, for example with web requests that use a personal API token, Gabbro can take over that work:</p>
+  <ul>
+    <li><strong>No personal tokens.</strong> Gabbro uses the permissions granted to the app, not a person's API token.</li>
+    <li><strong>See changes before they happen.</strong> Use a dry run instead of testing rules on live projects.</li>
+    <li><strong>Retries built in.</strong> When Jira is busy (429 or 5xx responses), background syncs retry up to 5 times.</li>
+    <li><strong>A daily check.</strong> Changes in the master sync as they happen, and once a day Gabbro recovers missed events and corrects manual edits in the targets.</li>
+  </ul>
+  <p>Once Gabbro is on for a set of projects, turn off the Automation rules that did the same job.</p>
+
+  <h2>Moving from manual work</h2>
+  <p>If you already created the same versions and components by hand in several projects, Gabbro won't create duplicates of them: it blocks copies whose name already exists in a target and lists them in the activity log.</p>
+
+  <h2>What gets copied</h2>
+  <ul>
+    <li><strong>Versions:</strong> name, description, start date, release date, and released and archived status.</li>
+    <li><strong>Components:</strong> name, description, and default assignee type. Gabbro never copies people: a component whose default assignee is the component lead is copied with the project default instead.</li>
+  </ul>
+
+  <h2>Need help?</h2>
+  <p>Email <a href="mailto:support@gabbroapps.com">support@gabbroapps.com</a>, every day from 9:00 to 20:00 Mexico City time. We answer in English and Spanish. See also our <a href="../terms/">Terms of Use</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+  <p>© 2026 Gabbro Apps · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../security/">Security</a> · <a href="../switching/">Switching</a> · <a href="../support/">Support</a></p>
+  <p>Atlassian and Jira are trademarks of Atlassian Pty Ltd. Gabbro Apps is an independent developer and is not affiliated with or endorsed by Atlassian.</p>
+</div></footer>
+</body>
+</html>

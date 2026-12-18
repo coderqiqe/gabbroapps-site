@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security · Gabbro Apps</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><img class="logo" src="../assets/logo.svg" width="34" height="36" alt="">Gabbro Apps</a>
+  <nav><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../support/">Support</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>Security</h1>
+  <p class="meta">Last updated: <span class="pending">[PENDIENTE DE CONFIRMAR: fecha de publicación]</span></p>
+
+  <p>This page describes how <strong>Gabbro: Version &amp; Component Sync for Jira</strong> (the "App") protects your data, and how to report a security issue.</p>
+
+  <h2>Report a security issue</h2>
+  <p>Email <a href="mailto:support@gabbroapps.com">support@gabbroapps.com</a> with "Security" in the subject line. We read this mailbox every day from 9:00 to 20:00 Mexico City time. Please include the steps to reproduce the issue, and don't include passwords, API tokens, or other people's personal data.</p>
+  <p>Please give us a chance to fix the issue before you share it publicly.</p>
+
+  <h2>Architecture</h2>
+  <ul>
+    <li>The App is built on Atlassian Forge and runs inside Atlassian's cloud.</li>
+    <li>It has no remote back end and declares no external network access, so it does not send your data outside Atlassian.</li>
+    <li>It stores its data only in Forge hosted storage, which Atlassian encrypts at rest and keeps separate for each customer (<a href="https://developer.atlassian.com/platform/forge/shared-responsibility-model/">Forge shared responsibility model</a>).</li>
+    <li>When your Jira site is pinned to a location, the App's stored data follows it (<a href="https://developer.atlassian.com/platform/forge/data-residency">Forge data residency</a>).</li>
+  </ul>
+
+  <h2>Access and permissions</h2>
+  <p>The App asks Jira only for the permissions it needs:</p>
+  <ul>
+    <li><strong>read:jira-work</strong>: to read projects, versions, and components.</li>
+    <li><strong>manage:jira-project</strong>: to create and update versions and components in target projects, and to delete them only when a rule allows it.</li>
+    <li><strong>storage:app</strong>: to keep the App's configuration, ID maps, and activity history in Forge hosted storage.</li>
+  </ul>
+  <p>The App's settings page is in Jira administration and is used only by Jira administrators. The App does not ask for passwords or personal API tokens.</p>
+
+  <h2>Data we keep</h2>
+  <p>The App never stores account IDs, people's names, or email addresses. It stores sync rules, numeric ID maps, a short activity history, and the status of background jobs. Our <a href="../privacy/">Privacy Policy</a> lists every field.</p>
+  <p>When the App is uninstalled, Atlassian deletes its stored data after up to 28 days (<a href="https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/">Forge hosted storage data lifecycle</a>).</p>
+
+  <h2>Safe changes by design</h2>
+  <ul>
+    <li>New sync rules start paused, and saving a rule never changes a target project.</li>
+    <li>Deletions are off by default, and the App deletes only versions and components that it linked itself.</li>
+    <li>The App never reads or copies people: a component whose default assignee is its component lead is copied with the project default instead.</li>
+  </ul>
+
+  <h2>Security incidents</h2>
+  <p>If a security incident affects your data, we will notify Atlassian and the customers affected.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+  <p>© 2026 Gabbro Apps · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../security/">Security</a> · <a href="../switching/">Switching</a> · <a href="../support/">Support</a></p>
+  <p>Atlassian and Jira are trademarks of Atlassian Pty Ltd. Gabbro Apps is an independent developer and is not affiliated with or endorsed by Atlassian.</p>
+</div></footer>
+</body>
+</html>

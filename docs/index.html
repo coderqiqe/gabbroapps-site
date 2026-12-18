@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation · Gabbro Apps</title>
+<meta name="description" content="Setup and usage guide for Gabbro: Version &amp; Component Sync for Jira.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><img class="logo" src="../assets/logo.svg" width="34" height="36" alt="">Gabbro Apps</a>
+  <nav><a href="./">Docs</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../support/">Support</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>Gabbro: Version &amp; Component Sync for Jira</h1>
+  <p class="lead">Setup and usage guide. Gabbro copies versions and components from one master Jira project to up to 50 target projects.</p>
+  <p class="meta">App version 2.1.0 · Last updated: December 18, 2026</p>
+
+  <section class="card">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#getting-started">Getting started</a></li>
+      <li><a href="#rules">How a rule works</a></li>
+      <li><a href="#preview">Preflight, Dry-Run and Confirm &amp; Sync</a></li>
+      <li><a href="#copied">What gets copied</a></li>
+      <li><a href="#daily-check">The daily check</a></li>
+      <li><a href="#limits">Limits</a></li>
+      <li><a href="#activity">Activity history</a></li>
+      <li><a href="#troubleshooting">Troubleshooting</a></li>
+      <li><a href="#uninstall">Uninstalling and your data</a></li>
+    </ol>
+  </section>
+
+  <h2 id="getting-started">1. Getting started</h2>
+  <h3>Before you start</h3>
+  <ul>
+    <li>Gabbro is a Jira Cloud app built on Atlassian Forge. It runs inside Atlassian's cloud and makes no connections to external services.</li>
+    <li>It works only while your Jira site has an active Atlassian Marketplace license for it. Without one, it does nothing.</li>
+    <li>Only Jira administrators use it. Its only screen is a page in Jira administration called <strong>Gabbro Version &amp; Component Sync</strong>.</li>
+  </ul>
+
+  <h3>Install</h3>
+  <p>Install Gabbro from its Atlassian Marketplace listing. Atlassian explains the steps and who can install apps in <a href="https://support.atlassian.com/organization-administration/docs/installing-and-managing-app-access/">Install and manage app access</a>.</p>
+  <p>Gabbro uses three Jira permissions: to read projects, versions and components; to create and update versions and components in target projects (and delete them only when a rule allows it); and to keep its own settings in Atlassian's storage. The <a href="../security/">Security page</a> explains each one.</p>
+
+  <h3>Open the admin page</h3>
+  <p>In Jira administration, open <strong>Gabbro Version &amp; Component Sync</strong>. <span class="pending">[PENDIENTE DE CONFIRMAR: exact menu path to the page]</span></p>
+
+  <h3>Create your first rule</h3>
+  <ol>
+    <li>Choose the <strong>master project</strong>: the project where you create and edit versions and components.</li>
+    <li>Choose 1 to 50 <strong>target projects</strong> that should receive the copies.</li>
+    <li>Choose what to sync: versions, components, or both.</li>
+    <li>Optionally, add a <strong>name pattern</strong> such as <code>v2.*</code> to sync only matching names.</li>
+    <li>Leave <strong>delete propagation</strong> off unless you want deletions in the master copied to the targets.</li>
+    <li>Save the rule. New rules start paused, and saving a rule never changes your target projects.</li>
+    <li>Review the Preflight check and the Dry-Run (see <a href="#preview">section 3</a>).</li>
+    <li>When the result looks right, turn the rule on.</li>
+  </ol>
+
+  <h2 id="rules">2. How a rule works</h2>
+  <p>A rule links one master project to 1 to 50 target projects. Each rule has these settings:</p>
+  <ul>
+    <li><strong>Master project:</strong> the source of the versions and components. It can't be changed after the rule is created. To sync from another master, create a new rule.</li>
+    <li><strong>Target projects:</strong> up to 50 projects that receive the copies.</li>
+    <li><strong>Sync type:</strong> versions, components, or both.</li>
+    <li><strong>Name pattern (optional):</strong> a filter on names that accepts only the wildcards <code>*</code> and <code>?</code>, up to 100 characters, for example <code>v2.*</code>. It is saved exactly as you type it, so please don't put personal information in it.</li>
+    <li><strong>Delete propagation:</strong> off by default. When it is on, Gabbro deletes in the targets only the items it linked itself, never other versions or components there.</li>
+    <li><strong>On or off:</strong> whether the rule is active. New rules start off.</li>
+  </ul>
+
+  <h3>When Gabbro acts</h3>
+  <p>Once a rule is on, Gabbro reacts as soon as one of these happens in the master project:</p>
+  <ul>
+    <li>A version is created, edited, deleted, released, unreleased, archived or unarchived.</li>
+    <li>A component is created, edited or deleted.</li>
+  </ul>
+  <p>Gabbro ignores the changes it makes itself, so rules don't loop. If nothing actually changed, it writes nothing to Jira. Once a day it also runs a check (see <a href="#daily-check">section 5</a>).</p>
+
+  <h2 id="preview">3. Preflight, Dry-Run and Confirm &amp; Sync</h2>
+  <h3>Preflight</h3>
+  <p>Preflight checks each target project before any change. For example, it reports a target where Jira refuses the App access, while the other targets carry on.</p>
+
+  <h3>Dry-Run</h3>
+  <p>A Dry-Run shows what Gabbro would change in each target, without changing anything. It lists up to 200 actions per target, plus totals, and it shows copies that would be blocked because the name already exists in the target.</p>
+  <p>Preflight and Dry-Run must answer within Atlassian's 25-second limit. They check up to 6 targets at a time, and any target that doesn't fit in that time is shown as <strong>pending</strong>. This can happen when a master project has more than about 3,000 versions or components. Confirm &amp; Sync still processes pending targets, because it runs in the background.</p>
+
+  <h3>Confirm &amp; Sync</h3>
+  <p>Confirm &amp; Sync applies the changes right away. It runs as background jobs: each job has up to 900 seconds, and a large sync continues in new jobs when it needs more time. A Confirm &amp; Sync records every action in the activity history.</p>
+
+  <h2 id="copied">4. What gets copied</h2>
+  <ul>
+    <li><strong>Versions:</strong> name, description, start date, release date, and whether the version is released or archived.</li>
+    <li><strong>Components:</strong> name, description, and the type of default assignee (project default, unassigned, or project lead).</li>
+  </ul>
+  <p>Gabbro never reads or copies people. A component whose default assignee is the component lead is copied with the project default instead, and the activity history notes it with <code>ASSIGNEE_DEGRADED</code>.</p>
+  <p>If a target already has a version or component with the same name, Gabbro blocks that copy and reports it (see <a href="#troubleshooting">Troubleshooting</a>).</p>
+
+  <h2 id="daily-check">5. The daily check</h2>
+  <p>Once a day, Gabbro runs a check. It corrects manual edits made in the target projects, so the copies match the master again, and it applies any change from the master that it missed.</p>
+  <p>If you need to change a synced version or component, change it in the master project.</p>
+
+  <h2 id="limits">6. Limits</h2>
+  <ul>
+    <li>Up to 50 target projects per rule.</li>
+    <li>Up to 10,000 versions and 10,000 components per project.</li>
+    <li>Name pattern: wildcards <code>*</code> and <code>?</code> only, up to 100 characters.</li>
+    <li>Dry-Run: up to 200 actions shown per target, plus totals.</li>
+    <li>Preflight and Dry-Run: 25 seconds, up to 6 targets at a time. Targets that don't fit are shown as pending.</li>
+    <li>When Jira is busy (429 or 5xx responses), Gabbro retries up to 3 times on screen and up to 5 times in background syncs.</li>
+    <li>A background job that makes no progress for 16 minutes is shown as stalled (<code>STALE</code>).</li>
+    <li>Activity history: the last 100 events.</li>
+  </ul>
+
+  <h2 id="activity">7. Activity history</h2>
+  <p>The activity history keeps at most the last 100 events. Each event has:</p>
+  <ul>
+    <li>Its date and time, and the rule.</li>
+    <li>Whether it is about a version or a component, and its name.</li>
+    <li>The keys of the master and target projects.</li>
+    <li>What happened: created, updated, deleted, blocked, or failed.</li>
+    <li>The response code from Jira, a reason code such as <code>NAME_EXISTS</code>, and how many actions a summary covers.</li>
+  </ul>
+  <p>To keep the history readable, a repeated warning (a target that keeps failing with the same code, or the same number of blocked copies) is recorded at most once every 12 hours per rule, project and code. A Confirm &amp; Sync records everything.</p>
+  <p>The history shows version and component names, so please don't put personal information in those names. Background job status is deleted after 7 days. See the <a href="../privacy/">privacy policy</a> for everything Gabbro stores.</p>
+
+  <h2 id="troubleshooting">8. Troubleshooting</h2>
+  <h3>Nothing is syncing</h3>
+  <ul>
+    <li>Check that the rule is on. New rules start paused.</li>
+    <li>Check that your site's license for Gabbro is active.</li>
+    <li>If the rule has a name pattern, check that the names match it.</li>
+  </ul>
+
+  <h3>A copy is blocked because the name exists</h3>
+  <p>The target already has a version or component with that name. Gabbro doesn't overwrite it: it blocks the copy, records <code>NAME_EXISTS</code>, and summarizes the blocked copies for each target (<code>BLOCKED_SUMMARY</code>). Check the item in the target project, then run a Dry-Run again.</p>
+
+  <h3>A target fails with 403</h3>
+  <p>Jira refused the App access to that target project. The other targets keep syncing. Check that the App can manage versions and components in that project, then run Preflight again. While the failure lasts, it is recorded at most once every 12 hours.</p>
+
+  <h3>A target shows as pending in the Dry-Run</h3>
+  <p>The check didn't fit in Atlassian's 25-second limit, which can happen with masters of more than about 3,000 items. Run the Dry-Run again, or use Confirm &amp; Sync, which runs in the background.</p>
+
+  <h3>A sync shows as stalled</h3>
+  <p>A background job made no progress for 16 minutes. Email us with your site address and the rule, and we'll look into it.</p>
+
+  <h3>A component's assignee changed in the target</h3>
+  <p>The master component uses the component lead as its default assignee. Gabbro never copies people, so the copy uses the project default and the history notes <code>ASSIGNEE_DEGRADED</code>.</p>
+
+  <h3>My manual change in a target was undone</h3>
+  <p>The daily check keeps targets matching the master. Make the change in the master project instead.</p>
+
+  <h2 id="uninstall">9. Uninstalling and your data</h2>
+  <p>Site and organization administrators can uninstall the App in Atlassian Administration. Atlassian explains how in <a href="https://support.atlassian.com/organization-administration/docs/managing-an-installed-app/">Manage an installed app</a>.</p>
+  <p>What happens to the App's stored data after you uninstall it is described in section 6 of our <a href="../privacy/">privacy policy</a>.</p>
+
+  <h2>Need help?</h2>
+  <p>Email <a href="mailto:support@gabbroapps.com">support@gabbroapps.com</a>, every day from 9:00 to 20:00 Mexico City time, in English or Spanish. See the <a href="../support/">Support page</a> for what to include. Moving from another app or from Jira Automation? Read the <a href="../switching/">switching guide</a>.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+  <p>© 2026 Gabbro Apps · <a href="./">Docs</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../security/">Security</a> · <a href="../switching/">Switching</a> · <a href="../support/">Support</a></p>
+  <p>Atlassian and Jira are trademarks of Atlassian Pty Ltd. Gabbro Apps is an independent developer and is not affiliated with or endorsed by Atlassian.</p>
+</div></footer>
+</body>
+</html>

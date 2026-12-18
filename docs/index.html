@@ -18,7 +18,7 @@
 <main class="prose"><div class="wrap">
   <h1>Gabbro: Version &amp; Component Sync for Jira</h1>
   <p class="lead">Setup and usage guide. Gabbro copies versions and components from one master Jira project to up to 50 target projects.</p>
-  <p class="meta">App version 2.1.0 · Last updated: December 18, 2026</p>
+  <p class="meta">Last updated: December 18, 2026</p>
 
   <section class="card toc">
     <h2>Contents</h2>
@@ -40,6 +40,7 @@
   <ul>
     <li>Gabbro is a Jira Cloud app built on Atlassian Forge. It runs inside Atlassian's cloud and makes no connections to external services.</li>
     <li>It works only while your Jira site has an active Atlassian Marketplace license for it. Without one, it does nothing.</li>
+    <li>Target projects can also be team-managed or Jira Service Management projects. In a team-managed project, syncing components depends on the features turned on in that project. If a target can't take them, the other targets still sync.</li>
     <li>Only Jira administrators use it. In Jira it appears as <strong>Gabbro Version &amp; Component Sync</strong> and as <strong>Configure Gabbro Version &amp; Component Sync</strong>.</li>
   </ul>
 
@@ -84,7 +85,7 @@
 
   <h2 id="preview">3. Preflight, Dry-Run and Confirm &amp; Sync</h2>
   <h3>Preflight</h3>
-  <p>Preflight checks each target project before any change. For example, it reports a target where Jira refuses the App access, while the other targets carry on.</p>
+  <p>Preflight checks each target project before any change. For example, it marks team-managed targets and reports a target where Jira refuses the App access, while the other targets carry on.</p>
 
   <h3>Dry-Run</h3>
   <p>A Dry-Run shows what Gabbro would change in each target, without changing anything. It lists up to 200 actions per target for each type (versions and components), with deletions first, plus complete totals, and it shows copies that would be blocked because the name already exists in the target. The table shows up to 500 rows at a time, and you can filter it by target.</p>

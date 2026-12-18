@@ -22,29 +22,32 @@
   <p>Contact for any privacy question or request: <a href="mailto:support@gabbroapps.com">support@gabbroapps.com</a>.</p>
 
   <h2>2. Information the App processes</h2>
-  <p>The App is built on Atlassian Forge. It can access only the Jira data allowed by the scopes declared in its Forge manifest.</p>
-  <p>Jira data the App reads: <span class="pending">[PENDIENTE DE CONFIRMAR]</span></p>
-  <p>Jira data the App creates or changes: <span class="pending">[PENDIENTE DE CONFIRMAR]</span></p>
-  <p>Data the App stores, and whether that includes personal data such as Atlassian account IDs: <span class="pending">[PENDIENTE DE CONFIRMAR]</span></p>
+  <p>The App is built on Atlassian Forge. It can access only the Jira data allowed by the permissions (scopes) declared in its Forge manifest:</p>
+  <ul>
+    <li><strong>read:jira-work</strong>: read Jira project and issue data.</li>
+    <li><strong>manage:jira-project</strong>: create and edit project settings and project-level objects such as versions and components.</li>
+    <li><strong>storage:app</strong>: store the App's own data in Forge hosted storage.</li>
+  </ul>
+  <p>The App runs when a version or a component is created, updated, or deleted in your Jira site, when a version is released, unreleased, archived, or unarchived, and once a day on a schedule. Jira administrators manage the App from its page in Jira administration.</p>
+  <p>What the App keeps in its storage, and whether that includes personal data such as Atlassian account IDs: <span class="pending">[PENDIENTE DE CONFIRMAR]</span></p>
 
   <h2>3. How we use information</h2>
-  <p>We use the information above only to provide the App's features to the Jira site where it is installed. <span class="pending">[PENDIENTE DE CONFIRMAR]</span> Confirmation that the App collects no analytics or usage data, or a description of what it collects.</p>
+  <p>We use the information above only to provide the App's features to the Jira site where it is installed. The App does not send data to any third-party analytics or advertising service.</p>
   <p>We do not sell personal data. <span class="pending">[PENDIENTE DE CONFIRMAR]</span></p>
 
   <h2>4. Where data is hosted</h2>
-  <p><span class="pending">[PENDIENTE DE CONFIRMAR]</span> Whether the App uses only Atlassian-hosted compute and storage, with no data sent outside Atlassian (no egress, no remote back end).</p>
-  <p>Where a Forge app uses only Atlassian-hosted storage, Atlassian is responsible for protecting that storage, including encrypting data at rest and keeping each customer's data separate, as described in Atlassian's <a href="https://developer.atlassian.com/platform/forge/shared-responsibility-model/">Forge shared responsibility model</a>.</p>
-  <p>Data residency: <span class="pending">[PENDIENTE DE CONFIRMAR]</span></p>
+  <p>The App runs entirely on Atlassian's Forge platform. Its manifest declares no external network access and no remote back end, so the App does not send your data outside Atlassian. Atlassian's documentation states that a Forge app's call to an external site fails unless that site is declared in the manifest (<a href="https://developer.atlassian.com/platform/forge/runtime-egress-permissions/">Forge egress permissions</a>).</p>
+  <p>The App stores its data only in Forge hosted storage. Atlassian protects that storage, including encrypting data at rest and keeping each customer's data separate (<a href="https://developer.atlassian.com/platform/forge/shared-responsibility-model/">Forge shared responsibility model</a>).</p>
+  <p>Data residency: because the App's data is stored only in Forge hosted storage, Atlassian places it in the same location as your Jira site when that site is pinned to a location, and moves it when the site's data is migrated. Atlassian notes that Forge may sometimes run an app's code from a location other than the site's (<a href="https://developer.atlassian.com/platform/forge/data-residency">Forge data residency</a>).</p>
 
   <h2>5. Who we share information with</h2>
   <ul>
     <li><strong>Atlassian</strong>, which hosts and runs the App on its Forge platform.</li>
-    <li>Other service providers (subprocessors): <span class="pending">[PENDIENTE DE CONFIRMAR]</span></li>
   </ul>
-  <p>We may disclose information if required by law. <span class="pending">[PENDIENTE DE CONFIRMAR]</span> Governing law and jurisdiction.</p>
+  <p>We do not share App data with anyone else. We may disclose information if required by law. Governing law and jurisdiction: <span class="pending">[PENDIENTE DE CONFIRMAR]</span></p>
 
   <h2>6. Retention and deletion</h2>
-  <p>How long the App keeps stored data, and what happens to it when the App is uninstalled: <span class="pending">[PENDIENTE DE CONFIRMAR]</span></p>
+  <p>When the App is uninstalled, Atlassian soft-deletes its stored data and keeps it for 28 days, during which a recovery can be requested within 21 days; after that it is removed (<a href="https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/">Forge hosted storage data lifecycle</a>).</p>
   <p>Support emails are kept for: <span class="pending">[PENDIENTE DE CONFIRMAR]</span></p>
 
   <h2>7. Your choices and rights</h2>

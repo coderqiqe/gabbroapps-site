@@ -27,18 +27,25 @@
   <h2>2. Information the App processes</h2>
   <p>The App is built on Atlassian Forge. It can access only the Jira data allowed by the permissions (scopes) declared in its Forge manifest:</p>
   <ul>
-    <li><strong>read:jira-work</strong>: read Jira project and issue data.</li>
-    <li><strong>manage:jira-project</strong>: create and edit project settings and project-level objects such as versions and components.</li>
+    <li><strong>read:jira-work</strong>: read Jira project and issue data. The App uses it to read projects, versions, and components.</li>
+    <li><strong>manage:jira-project</strong>: create and edit project settings and project-level objects such as versions and components. The App uses it to create and update versions and components in target projects, and to delete them only when a rule allows it.</li>
     <li><strong>storage:app</strong>: store the App's own data in Forge hosted storage.</li>
   </ul>
-  <p>The App runs when a version or a component is created, updated, or deleted in your Jira site, when a version is released, unreleased, archived, or unarchived, and once a day on a schedule. Jira administrators manage the App from its page in Jira administration.</p>
-  <p>The App stores only the configuration of its sync rules and maps between IDs:</p>
+  <p>The App runs when a version or a component is created, updated, or deleted in the source project of a rule, and when a version is released, unreleased, archived, or unarchived there. It also runs a check once a day. The App works only on Jira sites with an active Atlassian Marketplace license for it. Jira administrators manage the App from its page in Jira administration.</p>
+  <p>The App copies these fields from the source project to the target projects, inside your Jira site:</p>
+  <ul>
+    <li><strong>Versions:</strong> name, description, start date, release date, and whether the version is released or archived.</li>
+    <li><strong>Components:</strong> name, description, and the type of default assignee. The App never reads or copies people: a component whose default assignee is its component lead is copied with the project default instead.</li>
+  </ul>
+  <p>The App stores the following in Forge hosted storage:</p>
   <ul>
     <li><strong>Sync rules:</strong> an internal rule ID, the numeric IDs of the source and target Jira projects, whether the rule syncs versions, components or both, a name filter typed by a Jira administrator (for example <code>v2.*</code>), and two on/off settings (whether deletions are copied and whether the rule is active).</li>
     <li><strong>ID maps:</strong> only numeric IDs: the ID of a version or component in the source project, the ID of the target project, and the ID of its copy in that project.</li>
+    <li><strong>Activity history:</strong> at most 100 short events. Each event has its date and time, the rule ID, whether it is about a version or a component, the name of that version or component, the keys of the source and target projects, what happened (for example created, updated, deleted, blocked or failed), the response code from Jira, a reason code, and how many actions it summarizes.</li>
+    <li><strong>Background job status:</strong> the status of each sync job that runs in the background. It is deleted after 7 days.</li>
   </ul>
-  <p>The App does not store Atlassian account IDs (including the account ID of a component's lead), names, email addresses, or other data about Jira users. It does not store the names, dates, descriptions or other content of your versions and components, and it does not store the content of Jira events.</p>
-  <p>The name filter is configuration text that a Jira administrator types into the App's settings. The App does not read it from Jira. It is saved exactly as typed, so please don't enter personal information in it.</p>
+  <p>The App does not store Atlassian account IDs (including the account ID of a component's lead), people's names, email addresses, or other data about Jira users. Apart from the names in the activity history, it does not store the content of your versions and components, and it does not store full Jira responses or event payloads.</p>
+  <p>The name filter is configuration text that a Jira administrator types into the App's settings. It accepts only the wildcards <code>*</code> and <code>?</code> and up to 100 characters. The App does not read it from Jira. It is saved exactly as typed, so please don't enter personal information in it. For the same reason, please don't put personal information in the names of versions or components that the App syncs, because those names appear in the activity history.</p>
 
   <h2>3. How we use information</h2>
   <p>We use the information above only to provide the App's features to the Jira site where it is installed. The App does not send data to any third-party analytics or advertising service.</p>
@@ -58,6 +65,7 @@
 
   <h2>6. Retention and deletion</h2>
   <p>When the App is uninstalled, Atlassian soft-deletes its stored data and keeps it for 28 days, during which a recovery can be requested within 21 days; after that it is removed (<a href="https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/">Forge hosted storage data lifecycle</a>).</p>
+  <p>While the App is installed, the activity history keeps at most 100 events, and the status of each background job is deleted after 7 days.</p>
   <p>We keep support emails for 2 years, then delete them.</p>
 
   <h2>7. Your choices and rights</h2>

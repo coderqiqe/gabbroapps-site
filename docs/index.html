@@ -40,7 +40,7 @@
   <ul>
     <li>Gabbro is a Jira Cloud app built on Atlassian Forge. It runs inside Atlassian's cloud and makes no connections to external services.</li>
     <li>It works only while your Jira site has an active Atlassian Marketplace license for it. Without one, it does nothing.</li>
-    <li>Only Jira administrators use it. Its only screen is a page in Jira administration called <strong>Gabbro Version &amp; Component Sync</strong>.</li>
+    <li>Only Jira administrators use it. In Jira it appears as <strong>Gabbro Version &amp; Component Sync</strong> and as <strong>Configure Gabbro Version &amp; Component Sync</strong>.</li>
   </ul>
 
   <h3>Install</h3>
@@ -48,7 +48,8 @@
   <p>Gabbro uses three Jira permissions: to read projects, versions and components; to create and update versions and components in target projects (and delete them only when a rule allows it); and to keep its own settings in Atlassian's storage. The <a href="../security/">Security page</a> explains each one.</p>
 
   <h3>Open the admin page</h3>
-  <p>In Jira administration, open the <strong>Gabbro Version &amp; Component Sync</strong> page.</p>
+  <p>In Jira administration, open the <strong>Gabbro Version &amp; Component Sync</strong> page. It has three tabs: <strong>Sync Rules</strong>, <strong>Dry-Run Preview &amp; Sync Now</strong> and <strong>Activity Log</strong>.</p>
+  <p>If your site's license for Gabbro isn't active, the page shows only a notice asking you to check the subscription in Manage apps. A user who isn't a Jira administrator sees only a notice that access is restricted.</p>
 
   <h3>Create your first rule</h3>
   <ol>
@@ -69,7 +70,7 @@
     <li><strong>Target projects:</strong> up to 50 projects that receive the copies.</li>
     <li><strong>Sync type:</strong> versions, components, or both.</li>
     <li><strong>Name pattern (optional):</strong> a filter on names that accepts only the wildcards <code>*</code> and <code>?</code>, up to 100 characters, for example <code>v2.*</code>. It is saved exactly as you type it, so please don't put personal information in it.</li>
-    <li><strong>Delete propagation:</strong> off by default. When it is on, Gabbro deletes in the targets only the items it linked itself, never other versions or components there.</li>
+    <li><strong>Delete propagation:</strong> off by default. When it is on, Gabbro deletes in the targets only the items it linked itself, never other versions or components there. Turning it on for an active rule pauses the rule automatically, so you can check in a Dry-Run what would be deleted before you turn the rule back on.</li>
     <li><strong>On or off:</strong> whether the rule is active. New rules start off.</li>
   </ul>
 
@@ -86,11 +87,12 @@
   <p>Preflight checks each target project before any change. For example, it reports a target where Jira refuses the App access, while the other targets carry on.</p>
 
   <h3>Dry-Run</h3>
-  <p>A Dry-Run shows what Gabbro would change in each target, without changing anything. It lists up to 200 actions per target, plus totals, and it shows copies that would be blocked because the name already exists in the target.</p>
+  <p>A Dry-Run shows what Gabbro would change in each target, without changing anything. It lists up to 200 actions per target for each type (versions and components), with deletions first, plus complete totals, and it shows copies that would be blocked because the name already exists in the target. The table shows up to 500 rows at a time, and you can filter it by target.</p>
   <p>Preflight and Dry-Run must answer within Atlassian's 25-second limit. They check up to 6 targets at a time, and any target that doesn't fit in that time is shown as <strong>pending</strong>. This can happen when a master project has more than about 3,000 versions or components. Confirm &amp; Sync still processes pending targets, because it runs in the background.</p>
 
   <h3>Confirm &amp; Sync</h3>
   <p>Confirm &amp; Sync applies the changes right away. It runs as background jobs: each job has up to 900 seconds, and a large sync continues in new jobs when it needs more time. A Confirm &amp; Sync records every action in the activity history.</p>
+  <p>The page shows the progress of a Confirm &amp; Sync for a while, then offers <strong>Refresh status</strong>. If you reload the page, the progress is no longer shown, but the sync keeps running in the background and its results appear in the Activity Log.</p>
 
   <h2 id="copied">4. What gets copied</h2>
   <ul>
@@ -109,7 +111,7 @@
     <li>Up to 50 target projects per rule.</li>
     <li>Up to 10,000 versions and 10,000 components per project.</li>
     <li>Name pattern: wildcards <code>*</code> and <code>?</code> only, up to 100 characters.</li>
-    <li>Dry-Run: up to 200 actions shown per target, plus totals.</li>
+    <li>Dry-Run: up to 200 actions shown per target and type, plus complete totals, and up to 500 rows on screen at a time.</li>
     <li>Preflight and Dry-Run: 25 seconds, up to 6 targets at a time. Targets that don't fit are shown as pending.</li>
     <li>When Jira is busy (429 or 5xx responses), Gabbro retries up to 3 times on screen and up to 5 times in background syncs.</li>
     <li>A background job that makes no progress for 16 minutes is shown as stalled (<code>STALE</code>).</li>
@@ -132,7 +134,7 @@
   <h3>Nothing is syncing</h3>
   <ul>
     <li>Check that the rule is on. New rules start paused.</li>
-    <li>Check that your site's license for Gabbro is active.</li>
+    <li>Check that your site's license for Gabbro is active. Without one, the page shows only a notice about your subscription.</li>
     <li>If the rule has a name pattern, check that the names match it.</li>
   </ul>
 

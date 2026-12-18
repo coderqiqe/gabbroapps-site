@@ -43,12 +43,13 @@
 
   <h2>Data we keep</h2>
   <p>The App never stores account IDs, people's names, or email addresses. It stores sync rules, numeric ID maps, a short activity history, and the status of background jobs. Our <a href="../privacy/">Privacy Policy</a> lists every field.</p>
+  <p>The App's technical logs in Forge contain only internal IDs, event and error codes, counts, and the Forge environment. They never include account IDs, people's names, email addresses, version or component names, Jira error messages, or Jira responses.</p>
   <p>When the App is uninstalled, Atlassian deletes its stored data after up to 28 days (<a href="https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/">Forge hosted storage data lifecycle</a>).</p>
 
   <h2>Safe changes by design</h2>
   <ul>
     <li>New sync rules start paused, and saving a rule never changes a target project.</li>
-    <li>Deletions are off by default, and the App deletes only versions and components that it linked itself.</li>
+    <li>Deletions are off by default, and the App deletes only versions and components that it linked itself. Turning deletions on for an active rule pauses the rule, so an administrator can review what would be deleted first.</li>
     <li>The App never reads or copies people: a component whose default assignee is its component lead is copied with the project default instead.</li>
   </ul>
 

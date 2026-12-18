@@ -45,6 +45,7 @@
     <li><strong>Background job status:</strong> the status of each sync job that runs in the background. It is deleted after 7 days.</li>
   </ul>
   <p>The App does not store Atlassian account IDs (including the account ID of a component's lead), people's names, email addresses, or other data about Jira users. Apart from the names in the activity history, it does not store the content of your versions and components, and it does not store full Jira responses or event payloads.</p>
+  <p>The App also writes short technical logs on the Forge platform, which Atlassian hosts. They contain only internal rule and job IDs, event and error codes (for example the type of a Jira event or an HTTP response code), counts, and the Forge environment. They never contain Atlassian account IDs, people's names, email addresses, version or component names, Jira error messages, or Jira responses.</p>
   <p>The name filter is configuration text that a Jira administrator types into the App's settings. It accepts only the wildcards <code>*</code> and <code>?</code> and up to 100 characters. The App does not read it from Jira. It is saved exactly as typed, so please don't enter personal information in it. For the same reason, please don't put personal information in the names of versions or components that the App syncs, because those names appear in the activity history.</p>
 
   <h2>3. How we use information</h2>

@@ -29,7 +29,13 @@
     <li><strong>storage:app</strong>: store the App's own data in Forge hosted storage.</li>
   </ul>
   <p>The App runs when a version or a component is created, updated, or deleted in your Jira site, when a version is released, unreleased, archived, or unarchived, and once a day on a schedule. Jira administrators manage the App from its page in Jira administration.</p>
-  <p>What the App keeps in its storage, and whether that includes personal data such as Atlassian account IDs: <span class="pending">[PENDIENTE DE CONFIRMAR]</span></p>
+  <p>The App stores only the configuration of its sync rules and maps between IDs:</p>
+  <ul>
+    <li><strong>Sync rules:</strong> an internal rule ID, the numeric IDs of the source and target Jira projects, whether the rule syncs versions, components or both, a name filter typed by a Jira administrator (for example <code>v2.*</code>), and two on/off settings (whether deletions are copied and whether the rule is active).</li>
+    <li><strong>ID maps:</strong> only numeric IDs: the ID of a version or component in the source project, the ID of the target project, and the ID of its copy in that project.</li>
+  </ul>
+  <p>The App does not store Atlassian account IDs, names, email addresses, or other data about Jira users. It does not store the names, dates, descriptions or other content of your versions and components.</p>
+  <p>The name filter is saved exactly as the administrator types it. Please don't enter personal information in it.</p>
 
   <h2>3. How we use information</h2>
   <p>We use the information above only to provide the App's features to the Jira site where it is installed. The App does not send data to any third-party analytics or advertising service.</p>

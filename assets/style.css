@@ -1,8 +1,6 @@
-/* Gabbro Apps site styles. Plain CSS, no build step, no external requests. */
+/* Gabbro Apps site styles. Plain CSS, no build step, no external requests.
+   Text uses each device's own system font (San Francisco on Apple devices). */
 
-@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/inter-regular.woff2") format("woff2")}
-@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/inter-medium.woff2") format("woff2")}
-@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/inter-semibold.woff2") format("woff2")}
 
 :root{
   color-scheme:light dark;
@@ -21,8 +19,8 @@
   --radius:12px;
   --pending-bg:#fff7d6;--pending-fg:#7a5a00;
 
-  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
   --wide:1040px;
   --prose:44rem;
 }
@@ -53,7 +51,6 @@ body{
   line-height:1.65;
   background:var(--bg);
   color:var(--fg-2);
-  font-feature-settings:"cv11";
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
 }
@@ -83,7 +80,7 @@ header.site nav a[aria-current="page"]{color:var(--fg);background:var(--surface-
 /* Main and type */
 main{padding:56px 0 80px}
 h1,h2,h3{color:var(--fg);font-weight:600}
-h1{font-size:clamp(2rem,1.6rem + 1.6vw,2.5rem);line-height:1.15;letter-spacing:-.025em;margin:0 0 14px}
+h1{font-size:clamp(2rem,1.6rem + 1.6vw,2.5rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 14px}
 h2{font-size:1.3125rem;line-height:1.3;letter-spacing:-.015em;margin:48px 0 10px}
 h3{font-size:1.0625rem;line-height:1.4;letter-spacing:-.01em;margin:28px 0 6px}
 h2[id],h3[id]{scroll-margin-top:84px}
@@ -113,8 +110,9 @@ code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);border:1p
 .toc a:hover{color:var(--fg);text-decoration:underline}
 
 /* Home */
-.hero h1{font-size:clamp(2.375rem,1.8rem + 2.4vw,3.25rem);letter-spacing:-.03em;margin-bottom:16px}
-.hero .lead{font-size:clamp(1.125rem,1.05rem + .35vw,1.3125rem);margin-bottom:0}
+.hero{text-align:center;padding-top:8px}
+.hero h1{font-size:clamp(2.375rem,1.8rem + 2.4vw,3.25rem);letter-spacing:-.022em;margin-bottom:14px}
+.hero .lead{font-size:clamp(1.125rem,1.05rem + .35vw,1.3125rem);max-width:34rem;margin:0 auto;text-wrap:balance}
 
 .product{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;margin:44px 0 60px;box-shadow:var(--shadow)}
 .app-icon{grid-row:span 3;width:72px;height:72px;display:block}

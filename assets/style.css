@@ -6,7 +6,7 @@ a{color:var(--accent)}
 header.site{border-bottom:1px solid var(--line);background:#fff}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);font-weight:600}
-.logo-placeholder{width:36px;height:36px;border:2px dashed #a8a29e;border-radius:8px;display:grid;place-items:center;font-size:9px;color:#78716c;letter-spacing:.04em}
+.logo{width:34px;height:36px;display:block}
 nav a{margin-left:16px;text-decoration:none;color:var(--muted)}
 nav a:hover{color:var(--fg)}
 main{padding:40px 0 56px}

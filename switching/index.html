@@ -29,7 +29,7 @@
   <ul>
     <li><strong>New rules start paused.</strong> Saving a rule never changes your target projects.</li>
     <li><strong>Preflight and dry run first.</strong> Before you turn a rule on, Gabbro checks the target projects and shows what it would change, without changing anything. A dry run lists up to 200 actions per target for each type, plus complete totals.</li>
-    <li><strong>No duplicates by name.</strong> If a target already has an item with the same name, Gabbro blocks that copy and reports it in the activity log.</li>
+    <li><strong>No duplicates by name.</strong> If a target already has an item with the same name, Gabbro blocks that copy and reports it in the activity log. If it's the same item, turn on Adopt Existing (Match by Name) for a run and Gabbro links it to the master item instead.</li>
     <li><strong>Deletions are off by default.</strong> When you turn them on, Gabbro deletes only items it linked itself, never other versions or components in your targets, and an active rule pauses so you can review the deletions first. It also pauses if, with deletions on, you add a target or a type or widen the name filter.</li>
   </ul>
 
@@ -38,7 +38,7 @@
     <li>Install Gabbro from the Atlassian Marketplace. It works while your site has an active license for it.</li>
     <li>Turn off syncing in your current app for the projects you're moving, so two apps don't write to the same projects.</li>
     <li>Create a rule with the same master and target projects. You can filter by name with <code>*</code> and <code>?</code>, for example <code>v2.*</code>. A rule's master project can't be changed later; for another master, create a new rule.</li>
-    <li>Review the preflight check and the dry run, including any blocked name clashes.</li>
+    <li>Review the preflight check and the dry run, including any blocked name clashes. If they are the same items, turn on Adopt Existing (Match by Name) and run the dry run again.</li>
     <li>When the result looks right, turn the rule on.</li>
     <li>When you're happy with the result, uninstall your previous app.</li>
   </ol>
@@ -54,7 +54,7 @@
   <p>Once Gabbro is on for a set of projects, turn off the Automation rules that did the same job.</p>
 
   <h2>Moving from manual work</h2>
-  <p>If you already created the same versions and components by hand in several projects, Gabbro won't create duplicates of them: it blocks copies whose name already exists in a target and lists them in the activity log.</p>
+  <p>If you already created the same versions and components by hand in several projects, Gabbro won't create duplicates of them. By default it blocks copies whose name already exists in a target and lists them in the activity log. To link those items to the master instead, turn on Adopt Existing (Match by Name) in a dry run and then Confirm &amp; Sync. Adopted items follow the master from then on, including deletions if the rule propagates them. The <a href="../docs/#adopt-existing">documentation</a> explains how names are matched.</p>
 
   <h2>What gets copied</h2>
   <ul>

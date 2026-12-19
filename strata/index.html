@@ -111,7 +111,7 @@
     <div class="head"><h2>Questions</h2></div>
     <details><summary>Which Jira does it work with?</summary><p>Jira Cloud. Gabbro is an Atlassian Forge app, and only Jira administrators can set it up.</p></details>
     <details><summary>Does it sync both ways?</summary><p>No. Each rule copies from one master project to its targets. Manual edits in a target are corrected by the daily check.</p></details>
-    <details><summary>What if a target already has a version with the same name?</summary><p>Gabbro blocks that copy, so you never get duplicates, and lists it in the Activity Log and the Dry-Run.</p></details>
+    <details><summary>What if a target already has a version with the same name?</summary><p>By default Gabbro blocks that copy, so you never get duplicates, and lists it in the Dry-Run and the Activity Log. If it's the same item, turn on Adopt Existing (Match by Name) for that run and Gabbro links it to the master instead, without duplicating or deleting anything.</p></details>
     <details><summary>Will it delete anything in my projects?</summary><p>Not unless you turn deletions on for a rule. Even then it deletes only items it linked itself, and the rule pauses so you can review the deletions first.</p></details>
     <details><summary>Can I chain rules, from A to B and then B to C?</summary><p>No. Gabbro rejects chained rules like that, so changes can't cascade from one project to the next.</p></details>
     <details><summary>I'm moving from another sync app or from Jira Automation.</summary><p>Our <a href="../switching/">switching guide</a> walks you through it step by step, including how to avoid two tools writing to the same projects.</p></details>

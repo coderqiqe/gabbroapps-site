@@ -18,7 +18,7 @@
 <main class="prose"><div class="wrap">
   <h1>Gabbro Strata: Master Project Sync for Jira</h1>
   <p class="lead">Setup and usage guide. Gabbro copies versions and components from one master Jira project to up to 50 target projects.</p>
-  <p class="meta">Last updated: December 18, 2026</p>
+  <p class="meta">Last updated: December 19, 2026</p>
 
   <section class="card toc">
     <h2>Contents</h2>
@@ -41,7 +41,7 @@
     <li>Gabbro is a Jira Cloud app built on Atlassian Forge. It runs inside Atlassian's cloud and makes no connections to external services.</li>
     <li>It works only while your Jira site has an active Atlassian Marketplace license for it. Without one, it does nothing.</li>
     <li>Target projects can also be team-managed or Jira Service Management projects. Versions and components both sync to team-managed targets. If a team-managed project has components turned off and Jira refuses them, Gabbro records it in the Activity Log, still syncs that project's versions, and the other targets carry on.</li>
-    <li>Only Jira administrators use it. In Jira it appears as <strong>Gabbro Version &amp; Component Sync</strong> and as <strong>Configure Gabbro Version &amp; Component Sync</strong>.</li>
+    <li>Only Jira administrators use it. In Jira it appears as <strong>Gabbro Strata</strong> and as <strong>Configure Gabbro Strata</strong>. Both open the same page.</li>
   </ul>
 
   <h3>Install</h3>
@@ -49,8 +49,8 @@
   <p>Gabbro uses three Jira permissions: to read projects, versions and components; to create and update versions and components in target projects (and delete them only when a rule allows it); and to keep its own settings in Atlassian's storage. The <a href="../security/">Security page</a> explains each one.</p>
 
   <h3>Open the admin page</h3>
-  <p>In Jira, go to <strong>Settings</strong> &gt; <strong>Apps</strong> and open <strong>Gabbro Version &amp; Component Sync</strong>. You can also open the same page from Atlassian Administration: in <strong>Connected apps</strong>, open the menu next to Gabbro and select <strong>Configure</strong>. The page has three tabs: <strong>Sync Rules</strong>, <strong>Dry-Run Preview &amp; Sync Now</strong> and <strong>Activity Log</strong>.</p>
-  <p>If your site's license for Gabbro isn't active, the page shows only a notice asking you to check the subscription in Manage apps. A user who isn't a Jira administrator sees only a notice that access is restricted.</p>
+  <p>In Jira, go to <strong>Settings</strong> &gt; <strong>Apps</strong> and open <strong>Gabbro Strata</strong>. You can also open the same page from <strong>Connected apps</strong> in Atlassian Administration: open the menu next to the app and select <strong>Configure</strong>, which opens <strong>Configure Gabbro Strata</strong>. The page has three tabs: <strong>Sync Rules</strong>, <strong>Dry-Run Preview &amp; Sync Now</strong> and <strong>Activity Log</strong>.</p>
+  <p>If your site's license for Gabbro isn't active, the page shows only a notice asking you to check the subscription in <strong>Connected apps</strong>. A user who isn't a Jira administrator sees only a notice that access is restricted.</p>
 
   <h3>Create your first rule</h3>
   <ol>
@@ -71,7 +71,7 @@
     <li><strong>Target projects:</strong> up to 50 projects that receive the copies.</li>
     <li><strong>Sync type:</strong> versions, components, or both.</li>
     <li><strong>Name pattern (optional):</strong> a filter on names that accepts only the wildcards <code>*</code> and <code>?</code>, up to 100 characters, for example <code>v2.*</code>. It is saved exactly as you type it, so please don't put personal information in it.</li>
-    <li><strong>Delete propagation:</strong> off by default. When it is on, Gabbro deletes in the targets only the items it linked itself, never other versions or components there. An active rule pauses automatically when you turn it on, and also when, with it already on, you add a target, add a type (versions or components), or change the name pattern so that more names can match. You can then check in a Dry-Run what would be deleted before you turn the rule back on.</li>
+    <li><strong>Delete propagation:</strong> off by default. When it is on, Gabbro deletes in the targets only the items it linked itself (including items it adopted, see <a href="#adopt-existing">Adopt Existing</a>), never other versions or components there. An active rule pauses automatically when you turn it on, and also when, with it already on, you add a target, add a type (versions or components), or change the name pattern so that more names can match. You can then check in a Dry-Run what would be deleted before you turn the rule back on.</li>
     <li><strong>On or off:</strong> whether the rule is active. New rules start off.</li>
   </ul>
 
@@ -88,8 +88,18 @@
   <p>Preflight checks each target project before any change. For example, it marks team-managed targets and reports a target where Jira refuses the App access, while the other targets carry on.</p>
 
   <h3>Dry-Run</h3>
-  <p>A Dry-Run shows what Gabbro would change in each target, without changing anything. It lists up to 200 actions per target for each type (versions and components), with deletions first, plus complete totals, and it shows copies that would be blocked because the name already exists in the target. The table shows up to 500 rows at a time, and you can filter it by target.</p>
+  <p>A Dry-Run shows what Gabbro would change in each target, without changing anything. It lists up to 200 actions per target for each type (versions and components), plus complete totals: deletions first, then updates and adoptions, new items, blocked items, and items that are already up to date. It shows copies that would be blocked because the name already exists in the target. The table shows up to 500 rows at a time, and you can filter it by target.</p>
   <p>Preflight and Dry-Run must answer within Atlassian's 25-second limit. They check up to 6 targets at a time, and any target that doesn't fit in that time is shown as <strong>pending</strong>. This can happen when a master project has more than about 3,000 versions or components. Confirm &amp; Sync still processes pending targets, because it runs in the background.</p>
+
+  <h3 id="adopt-existing">Adopt Existing (Match by Name)</h3>
+  <p>When a target already has a version or component with the same name that Gabbro didn't link, the <strong>Adopt Existing (Match by Name)</strong> switch decides what happens. The switch is on the <strong>Dry-Run Preview &amp; Sync Now</strong> tab and applies to the Dry-Run Preview and the Confirm &amp; Sync that you run after turning it on. It is a setting for each run, not part of the rule, and it isn't saved with the rule.</p>
+  <ul>
+    <li><strong>Off (default):</strong> Gabbro blocks that copy (<code>BLOCKED</code>, reason <code>NAME_EXISTS</code>). It doesn't create, change or duplicate anything.</li>
+    <li><strong>On:</strong> Gabbro adopts the existing item (<code>ADOPT</code>). It links it to the master item, without creating a duplicate or deleting anything, and updates any fields that differ. From then on it is a linked item like any other: it receives automatic changes and, if the rule propagates deletes, deletions too.</li>
+  </ul>
+  <p>Matching uses the same type (a version with a version, a component with a component) and the same full name, ignoring upper and lower case and spaces at the start and end. Spaces inside the name count.</p>
+  <p>Even with the switch on, the copy stays blocked if several items share the name (<code>AMBIGUOUS_NAME</code>) or if the item in the target is already linked to another item in the master (<code>NAME_CONFLICT</code>).</p>
+  <p>The switch goes back to off when you choose another rule or reload the page. Automatic syncs (Jira events and the daily check) always run with it off.</p>
 
   <h3>Confirm &amp; Sync</h3>
   <p>Confirm &amp; Sync applies the changes right away. It runs as background jobs: each job has up to 900 seconds, and a large sync continues in new jobs when it needs more time. A Confirm &amp; Sync records its results in the activity history (see section 7).</p>
@@ -101,7 +111,7 @@
     <li><strong>Components:</strong> name, description, and the type of default assignee (project default, unassigned, or project lead).</li>
   </ul>
   <p>Gabbro never reads or copies people. A component whose default assignee is the component lead is copied with the project default instead, and the activity history notes it with <code>ASSIGNEE_DEGRADED</code>.</p>
-  <p>If a target already has a version or component with the same name, Gabbro blocks that copy and reports it (see <a href="#troubleshooting">Troubleshooting</a>).</p>
+  <p>If a target already has a version or component with the same name that Gabbro didn't link, Gabbro blocks that copy and reports it, unless you turn on <a href="#adopt-existing">Adopt Existing</a> for that run.</p>
 
   <h2 id="daily-check">5. The daily check</h2>
   <p>Once a day, Gabbro runs a check. It corrects manual edits made in the target projects, so the copies match the master again, and it applies any change from the master that it missed.</p>
@@ -141,7 +151,7 @@
   </ul>
 
   <h3>A copy is blocked because the name exists</h3>
-  <p>The target already has a version or component with that name. Gabbro doesn't overwrite it: it blocks the copy, records <code>NAME_EXISTS</code>, and summarizes the blocked copies for each target (<code>BLOCKED_SUMMARY</code>). Check the item in the target project, then run a Dry-Run again.</p>
+  <p>The target already has a version or component with that name. Gabbro doesn't overwrite it: it blocks the copy, records <code>NAME_EXISTS</code>, and summarizes the blocked copies for each target (<code>BLOCKED_SUMMARY</code>). Check the item in the target project. If it is the same version or component as the one in the master, turn on <a href="#adopt-existing">Adopt Existing (Match by Name)</a> and run a Dry-Run again to see it adopted, then Confirm &amp; Sync. Otherwise, rename one of them and run a Dry-Run again.</p>
 
   <h3>A target fails with 403</h3>
   <p>Jira refused the App access to that target project. The other targets keep syncing. Check that the App can manage versions and components in that project, then run Preflight again. While the failure lasts, the daily check and automatic syncs record it at most once every 12 hours; a Confirm &amp; Sync records it each time.</p>

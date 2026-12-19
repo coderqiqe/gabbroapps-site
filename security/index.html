@@ -49,7 +49,7 @@
   <h2>Safe changes by design</h2>
   <ul>
     <li>New sync rules start paused, and saving a rule never changes a target project.</li>
-    <li>Deletions are off by default, and the App deletes only versions and components that it linked itself. Turning deletions on for an active rule pauses the rule, so an administrator can review what would be deleted first.</li>
+    <li>Deletions are off by default, and the App deletes only versions and components that it linked itself. An active rule pauses when deletions are turned on, and also when, with deletions on, a target or a type is added or the name filter is widened, so an administrator can review what would be deleted first.</li>
     <li>The App never reads or copies people: a component whose default assignee is its component lead is copied with the project default instead.</li>
   </ul>
 

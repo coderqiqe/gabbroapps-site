@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabbro Strata: Master Project Sync for Jira · Gabbro Apps</title>
+<meta name="description" content="Create a version once in a master Jira project and keep it in sync across up to 50 target projects. Preview every change with a Dry-Run.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+</head>
+<body class="page-wide">
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><picture><source srcset="../assets/logo-on-dark.svg" media="(prefers-color-scheme: dark)"><img class="logo" src="../assets/logo.svg" width="26" height="28" alt=""></picture>Gabbro Apps</a>
+  <nav aria-label="Main"><a href="./" aria-current="page">Strata</a><a href="../docs/">Docs</a><a href="../security/">Security</a><a href="../switching/">Switching</a><a href="../support/">Support</a></nav>
+</div></header>
+<main>
+  <section class="band hero2"><div class="wrap">
+    <div>
+      <p class="pill">Coming soon to the Atlassian Marketplace</p>
+      <h1>Gabbro Strata: Master Project Sync for Jira</h1>
+      <p class="lead">Create a version once in a master project and keep it in sync across every Jira project that needs it. Preview every change with a Dry-Run before you turn a rule on.</p>
+      <div class="ctas"><a class="btn pri" href="../docs/">Setup guide</a><a class="btn sec" href="#how">How it works</a></div>
+    </div>
+    <div>
+      <div class="flow" role="img" aria-label="Diagram: versions created in a master project are copied to three target projects">
+        <div class="proj master">
+          <div class="k"><b>WEB</b><span>Master project</span></div>
+          <div class="ver"><span>v2.5.0</span><span class="tag">Unreleased</span></div>
+          <div class="ver"><span>v2.4.0</span><span class="tag rel">Released</span></div>
+          <div class="ver"><span>Payments</span><span>Component</span></div>
+        </div>
+        <svg class="arrows" viewBox="0 0 56 220" preserveAspectRatio="none" aria-hidden="true"><path d="M2 110 C 28 110, 28 30, 50 30"/><path d="M2 110 H 50"/><path d="M2 110 C 28 110, 28 190, 50 190"/><polygon points="50,26 56,30 50,34"/><polygon points="50,106 56,110 50,114"/><polygon points="50,186 56,190 50,194"/></svg>
+        <div class="down" aria-hidden="true">&#8595;</div>
+        <div>
+          <div class="proj"><div class="k"><b>API</b><span>Target</span></div><div class="ver"><span>v2.5.0 &middot; v2.4.0</span><span>In sync</span></div></div>
+          <div class="proj"><div class="k"><b>MOBILE</b><span>Team-managed target</span></div><div class="ver"><span>v2.5.0 &middot; v2.4.0</span><span>In sync</span></div></div>
+          <div class="proj"><div class="k"><b>HELP</b><span>Service project target</span></div><div class="ver"><span>v2.5.0 &middot; v2.4.0</span><span>In sync</span></div></div>
+        </div>
+      </div>
+      <p class="note">Example projects. One rule can have up to 50 targets.</p>
+    </div>
+  </div>
+  <div class="wrap"><div class="facts" aria-label="Key facts">
+      <div><b>0</b><span>connections to outside services</span></div>
+      <div><b>3</b><span>Jira permissions, nothing more</span></div>
+      <div><b>No people data</b><span>no account IDs, names or emails stored</span></div>
+      <div><b>Up to 50</b><span>target projects per rule</span></div>
+    </div></div>
+  </section>
+
+  <section class="s" id="how"><div class="wrap">
+    <div class="head"><h2>How it works</h2><p>Three steps, and nothing changes in your projects until the last one.</p></div>
+    <div class="steps">
+      <div class="step"><div class="n">Step 1</div><h3>Create a rule</h3><p>Pick one master project and up to 50 targets. Choose versions, components or both, and filter names with * and ?, for example v2.*.</p></div>
+      <div class="step"><div class="n">Step 2</div><h3>Preview it</h3><p>New rules start paused. Preflight checks your targets and a Dry-Run lists what would change in each one, with name clashes blocked.</p></div>
+      <div class="step"><div class="n">Step 3</div><h3>Turn it on</h3><p>Changes in the master sync as they happen. Once a day Gabbro corrects manual edits in the targets and recovers missed events.</p></div>
+    </div>
+  </div></section>
+
+  <section class="s alt"><div class="wrap">
+    <div class="head"><h2>Safe to turn on</h2><p>Every rule is checked and previewed before it touches a target, and deletions stay under your control.</p></div>
+    <div class="grid3">
+      <div class="cell"><h3>Preflight on every target</h3><p>Before any change, Preflight checks each target project and marks team-managed ones.</p></div>
+      <div class="cell"><h3>Rules start paused</h3><p>Saving a rule never changes your targets. You turn it on when the preview looks right.</p></div>
+      <div class="cell"><h3>Dry-Run per target</h3><p>See up to 200 actions per target and type, plus complete totals, before you confirm.</p></div>
+      <div class="cell"><h3>Deletions off by default</h3><p>Gabbro only ever deletes items it linked itself. Your other versions and components are never touched.</p></div>
+      <div class="cell"><h3>Automatic safety pause</h3><p>An active rule pauses when you turn deletions on, or when, with deletions on, you add a target, a type or widen the name filter.</p></div>
+      <div class="cell"><h3>Daily check</h3><p>Once a day Gabbro fixes manual edits in targets and catches any change it missed.</p></div>
+    </div>
+  </div></section>
+
+  <section class="s"><div class="wrap">
+    <div class="head"><h2>What syncs and what doesn't</h2><p>Each rule copies from one master project to its targets.</p></div>
+    <div class="tablewrap"><table class="sync">
+      <thead><tr><th scope="col"><span class="sr">Item</span></th><th scope="col">Synced</th><th scope="col">Not synced</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Versions</th><td>Name, description, start date, release date, released and archived status</td><td>Changes made directly in a target. The daily check sets them back to match the master.</td></tr>
+        <tr><th scope="row">Components</th><td>Name, description and default assignee type (project default, unassigned or project lead)</td><td>People. A component whose default assignee is the component lead gets the project default instead.</td></tr>
+        <tr><th scope="row">Deletions</th><td>Only when you turn them on, and only for items Gabbro linked itself</td><td>Anything in a target that Gabbro didn't create</td></tr>
+      </tbody>
+    </table></div>
+  </div></section>
+
+  <section class="s alt"><div class="wrap">
+    <div class="head"><h2>Known limitations</h2><p>What Gabbro doesn't do, so you know before you install.</p></div>
+    <ul class="limits">
+      <li><b>One way only</b><span>Changes flow from the master to its targets, never back.</span></li>
+      <li><b>No chained rules</b><span>Rules like A to B and B to C are rejected, so changes can't cascade.</span></li>
+      <li><b>Not instant</b><span>Changes go through a background queue. In our tests they reached the Activity Log in under 5 minutes. Confirm &amp; Sync runs right away.</span></li>
+      <li><b>Very large masters</b><span>With more than about 3,000 items, Preflight and Dry-Run may show some targets as pending. Confirm &amp; Sync still processes them.</span></li>
+      <li><b>Team-managed projects without components</b><span>If Jira refuses components there, only versions sync to that target, and the others carry on.</span></li>
+      <li><b>Size</b><span>Up to 50 targets per rule, and up to 10,000 versions and 10,000 components per project.</span></li>
+      <li><b>Jira Cloud only</b><span>Built on Atlassian Forge. Only Jira administrators can set it up.</span></li>
+      <li><b>Needs an active license</b><span>Without an active Marketplace license for your site, the app does nothing.</span></li>
+    </ul>
+  </div></section>
+
+  <section class="band trust"><div class="wrap">
+    <div><h2 class="big">Your data stays in Atlassian</h2><p>Gabbro is built on Atlassian Forge and makes no connections to outside services. <a href="../security/">Security</a> &middot; <a href="../privacy/">Privacy policy</a></p></div>
+    <ul>
+      <li><b>Stores only what it needs:</b> rule settings, numeric ID links between projects, and the last 100 activity events (version and component names and project keys).</li>
+      <li><b>Never stores people:</b> no account IDs, names or email addresses.</li>
+      <li><b>Three Jira permissions:</b> read projects, manage versions and components in targets, and use app storage.</li>
+      <li><b>Short memory:</b> job records are deleted after 7 days.</li>
+    </ul>
+  </div></section>
+
+  <section class="s"><div class="wrap faq">
+    <div class="head"><h2>Questions</h2></div>
+    <details><summary>Which Jira does it work with?</summary><p>Jira Cloud. Gabbro is an Atlassian Forge app, and only Jira administrators can set it up.</p></details>
+    <details><summary>Does it sync both ways?</summary><p>No. Each rule copies from one master project to its targets. Manual edits in a target are corrected by the daily check.</p></details>
+    <details><summary>What if a target already has a version with the same name?</summary><p>Gabbro blocks that copy, so you never get duplicates, and lists it in the Activity Log and the Dry-Run.</p></details>
+    <details><summary>Will it delete anything in my projects?</summary><p>Not unless you turn deletions on for a rule. Even then it deletes only items it linked itself, and the rule pauses so you can review the deletions first.</p></details>
+    <details><summary>Can I chain rules, from A to B and then B to C?</summary><p>No. Gabbro rejects chained rules like that, so changes can't cascade from one project to the next.</p></details>
+    <details><summary>I'm moving from another sync app or from Jira Automation.</summary><p>Our <a href="../switching/">switching guide</a> walks you through it step by step, including how to avoid two tools writing to the same projects.</p></details>
+  </div></section>
+
+  <section class="band close2"><div class="wrap">
+    <div><h2 class="big">Ready when you are</h2><p>The setup guide covers installing, your first rule and the Dry-Run.</p></div>
+    <div class="ctas"><a class="btn pri" href="../docs/">Setup guide</a><a class="btn sec" href="../support/">Contact support</a></div>
+  </div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="row">
+    <p class="copy"><picture><source srcset="../assets/logo-on-dark.svg" media="(prefers-color-scheme: dark)"><img class="mark" src="../assets/logo.svg" width="15" height="16" alt=""></picture>© 2026 Gabbro Apps</p>
+    <nav aria-label="Footer"><a href="./">Strata</a> <a href="../docs/">Docs</a> <a href="../privacy/">Privacy</a> <a href="../terms/">Terms</a> <a href="../security/">Security</a> <a href="../switching/">Switching</a> <a href="../support/">Support</a></nav>
+  </div>
+  <p class="legal">Atlassian and Jira are trademarks of Atlassian Pty Ltd. Gabbro Apps is an independent developer and is not affiliated with or endorsed by Atlassian.</p>
+</div></footer>
+</body>
+</html>

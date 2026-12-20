@@ -294,3 +294,8 @@ ul.who li b{display:block;color:var(--fg);font-weight:600;font-size:.875rem}
   .card{box-shadow:none;border:1px solid #999}
   a{color:#000}
 }
+
+/* Product screenshot */
+figure.shot{margin:36px 0 0}
+figure.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);background:#fff}
+figure.shot figcaption{color:var(--muted);font-size:.875rem;margin-top:12px}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gabbro Strata: Master Project Sync for Jira · Gabbro Apps</title>
 <meta name="description" content="Create a version once in a master Jira project and keep it in sync across up to 50 target projects. Preview every change with a Dry-Run.">
-<link rel="stylesheet" href="../assets/style.css?v=20261219b">
+<link rel="stylesheet" href="../assets/style.css?v=20261220b">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -57,6 +57,10 @@
       <div class="step"><div class="n">Step 2</div><h3>Preview it</h3><p>New rules start paused. Preflight checks your targets and a Dry-Run lists what would change in each one, with name clashes blocked.</p></div>
       <div class="step"><div class="n">Step 3</div><h3>Turn it on</h3><p>Changes in the master sync as they happen. Once a day Gabbro corrects manual edits in the targets and recovers missed events.</p></div>
     </div>
+    <figure class="shot">
+      <img src="../assets/dry-run.webp" srcset="../assets/dry-run-920.webp 920w, ../assets/dry-run.webp 1840w" sizes="(max-width: 900px) 100vw, 800px" width="1840" height="900" loading="lazy" alt="Gabbro Strata Dry-Run in Jira: counts of changes, a table that lists three versions to create and one blocked because its name already exists in the target, and a notice that the rule is paused.">
+      <figcaption>A real Dry-Run in Jira, with example projects. For the API target it would create three versions, and it blocks v2.4.0 because that name already exists there.</figcaption>
+    </figure>
   </div></section>
 
   <section class="s alt"><div class="wrap">
@@ -81,6 +85,10 @@
         <tr><th scope="row">Deletions</th><td>Only when you turn them on, and only for items Gabbro linked itself</td><td>Anything in a target that Gabbro didn't create</td></tr>
       </tbody>
     </table></div>
+    <figure class="shot">
+      <img src="../assets/versions.webp" srcset="../assets/versions-920.webp 920w, ../assets/versions.webp 1840w" sizes="(max-width: 900px) 100vw, 800px" width="1840" height="900" loading="lazy" alt="Releases pages of two example Jira projects, Web Platform and Customer Support, listing the same four versions with the same status, dates and descriptions.">
+      <figcaption>A real sync in Jira, with example projects: the master, Web Platform, and a target, Customer Support, list the same versions with the same status, dates and descriptions.</figcaption>
+    </figure>
   </div></section>
 
   <section class="s alt"><div class="wrap">

@@ -298,5 +298,7 @@ ul.who li b{display:block;color:var(--fg);font-weight:600;font-size:.875rem}
 /* Product screenshot */
 figure.shot{margin:36px 0 0}
 figure.shot a.shotlink{display:block;text-decoration:none}
-figure.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);background:#fff}
+figure.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);background:var(--surface)}
+figure.shot .theme-dark{display:none}
+@media (prefers-color-scheme:dark){figure.shot .theme-light{display:none}figure.shot .theme-dark{display:block}}
 figure.shot figcaption{color:var(--muted);font-size:.875rem;margin-top:12px}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gabbro Apps</title>
 <meta name="description" content="Gabbro Apps is an independent studio building careful apps for Jira admins on Atlassian Forge.">
-<link rel="stylesheet" href="assets/style.css?v=20261219b">
+<link rel="stylesheet" href="assets/style.css?v=20261220a">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -43,7 +43,7 @@
   </div>
   <div class="wrap fw"><div class="facts" aria-label="Key facts">
       <div><b>0</b><span>connections to outside services</span></div>
-      <div><b>3</b><span>Jira permissions, nothing more</span></div>
+      <div><b>3</b><span><a class="factlink" href="security/#access">Jira permissions</a>, nothing more</span></div>
       <div><b>No people data</b><span>no account IDs, names or emails stored</span></div>
       <div><b>Up to 50</b><span>target projects per rule</span></div>
     </div></div>
@@ -73,6 +73,31 @@
       <div class="cell"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15a4 4 0 0 1 2-7.5 6 6 0 0 1 11.3 1.5A3.5 3.5 0 0 1 17.5 16H7"/><path d="M9 20h6"/></svg></div><h3>Runs inside Atlassian</h3><p>Built on Atlassian Forge. Your data stays in Atlassian's own storage, and the app connects to no outside services.</p></div>
       <div class="cell"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>You see it first</h3><p>Changes are previewed before they happen, and nothing is deleted unless you turn deletions on.</p></div>
       <div class="cell"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/><path d="M3 3l18 18"/></svg></div><h3>No people data</h3><p>We never read or store account IDs, names or email addresses.</p></div>
+    </div>
+  </div></section>
+
+  <section class="s"><div class="wrap">
+    <div class="head"><h2>Before you install</h2><p>The questions Jira admins ask us first.</p></div>
+    <div class="faq">
+      <details><summary>Does any Jira data leave Atlassian?</summary><p>No. The app runs on Atlassian Forge, declares no outside network access and keeps its data in Forge hosted storage. See <a href="security/">Security</a>.</p></details>
+      <details><summary>Does it read or store people's data?</summary><p>No. It never stores account IDs, names or email addresses, and it doesn't copy component leads. The <a href="privacy/">Privacy Policy</a> lists every field it keeps.</p></details>
+      <details><summary>Can it change my projects by surprise?</summary><p>No. New rules start paused, and saving a rule never changes a target project. A Dry-Run lists what would change in each target before you turn the rule on.</p></details>
+      <details><summary>Will it delete versions or components?</summary><p>Not unless you turn deletions on for a rule. Even then it deletes only items it linked itself, and the rule pauses so you can review first.</p></details>
+      <details><summary>What happens to its data if I uninstall?</summary><p>Atlassian deletes the app's stored data after up to 28 days.</p></details>
+    </div>
+  </div></section>
+
+  <section class="s alt"><div class="wrap two">
+    <div><h2 class="big">Who's behind Gabbro</h2></div>
+    <div>
+      <p>Gabbro Apps is an independent studio run by one developer, Enrique Martinez Pineda, in Puebla, Mexico. The person who writes the code is the person who answers your email.</p>
+      <ul class="who">
+        <li><b>Based in</b>Puebla, Mexico</li>
+        <li><b>Languages</b>English and Spanish</li>
+        <li><b>Support hours</b>Every day, 9:00 to 20:00 Mexico City time</li>
+        <li><b>Built on</b>Atlassian Forge, with no servers of our own</li>
+      </ul>
+      <p class="meta">Our <a href="terms/">Terms</a> and <a href="privacy/">Privacy Policy</a> name the business and its address.</p>
     </div>
   </div></section>
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Security · Gabbro Apps</title>
-<link rel="stylesheet" href="../assets/style.css?v=20261219b">
+<link rel="stylesheet" href="../assets/style.css?v=20261220a">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -16,9 +16,29 @@
 </div></header>
 <main class="prose"><div class="wrap">
   <h1>Security</h1>
-  <p class="meta">Last updated: December 19, 2026</p>
+  <p class="meta">Last updated: December 20, 2026</p>
 
   <p>This page describes how <strong>Gabbro Strata: Master Project Sync for Jira</strong> (the "App") protects your data, and how to report a security issue.</p>
+
+  <div class="card summary" id="summary">
+    <h2>Security review in one page</h2>
+    <p>For your security or procurement review. You can print this page or save it as a PDF from your browser.</p>
+    <table class="sync">
+      <tbody>
+        <tr><th scope="row">App</th><td>Gabbro Strata: Master Project Sync for Jira</td></tr>
+        <tr><th scope="row">Vendor</th><td>Gabbro Apps, operated by Enrique Martinez Pineda, Puebla, Mexico</td></tr>
+        <tr><th scope="row">Platform</th><td>Atlassian Forge, Jira Cloud only</td></tr>
+        <tr><th scope="row">Outside connections</th><td>None declared. No remote back end.</td></tr>
+        <tr><th scope="row">Jira permissions</th><td><code>read:jira-work</code>, <code>manage:jira-project</code>, <code>storage:app</code></td></tr>
+        <tr><th scope="row">Data stored</th><td>Sync rules, numeric ID maps, the last 100 activity events, and background job status (deleted after 7 days). All in Forge hosted storage.</td></tr>
+        <tr><th scope="row">People data</th><td>None. No account IDs, names or email addresses.</td></tr>
+        <tr><th scope="row">Technical logs</th><td>Internal IDs, event and error codes, counts and the Forge environment only.</td></tr>
+        <tr><th scope="row">Data residency</th><td>Follows your Jira site's pinned location.</td></tr>
+        <tr><th scope="row">After uninstall</th><td>Atlassian deletes stored data after up to 28 days.</td></tr>
+        <tr><th scope="row">Security contact</th><td><a href="mailto:support@gabbroapps.com">support@gabbroapps.com</a>, "Security" in the subject. First reply within 24 hours.</td></tr>
+      </tbody>
+    </table>
+  </div>
 
   <h2>Report a security issue</h2>
   <p>Email <a href="mailto:support@gabbroapps.com">support@gabbroapps.com</a> with "Security" in the subject line. We read this mailbox every day from 9:00 to 20:00 Mexico City time and send a first reply to security reports within 24 hours. Please include the steps to reproduce the issue, and don't include passwords, API tokens, or other people's personal data.</p>
@@ -32,7 +52,7 @@
     <li>When your Jira site is pinned to a location, the App's stored data follows it (<a href="https://developer.atlassian.com/platform/forge/data-residency">Forge data residency</a>).</li>
   </ul>
 
-  <h2>Access and permissions</h2>
+  <h2 id="access">Access and permissions</h2>
   <p>The App asks Jira only for the permissions it needs:</p>
   <ul>
     <li><strong>read:jira-work</strong>: to read projects, versions, and components.</li>

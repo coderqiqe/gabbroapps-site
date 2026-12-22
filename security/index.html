@@ -16,7 +16,7 @@
 </div></header>
 <main class="prose"><div class="wrap">
   <h1>Security</h1>
-  <p class="meta">Last updated: December 20, 2026</p>
+  <p class="meta">Last updated: December 21, 2026</p>
 
   <p>This page describes how <strong>Gabbro Strata: Master Project Sync for Jira</strong> (the "App") protects your data, and how to report a security issue.</p>
 
@@ -30,9 +30,9 @@
         <tr><th scope="row">Platform</th><td>Atlassian Forge, Jira Cloud only</td></tr>
         <tr><th scope="row">Outside connections</th><td>None declared. No remote back end.</td></tr>
         <tr><th scope="row">Jira permissions</th><td><code>read:jira-work</code>, <code>manage:jira-project</code>, <code>storage:app</code></td></tr>
-        <tr><th scope="row">Data stored</th><td>Sync rules, numeric ID maps, the last 100 activity events, and background job status (deleted after 7 days). All in Forge hosted storage.</td></tr>
+        <tr><th scope="row">Data stored</th><td>Sync rules, numeric ID maps, a short activity history (the page shows the last 100 events; older ones are deleted by a daily cleanup), background job status (deleted after 7 days) and short-lived control markers. All in Forge hosted storage.</td></tr>
         <tr><th scope="row">People data</th><td>None. No account IDs, names or email addresses.</td></tr>
-        <tr><th scope="row">Technical logs</th><td>Internal IDs, event and error codes, counts and the Forge environment only.</td></tr>
+        <tr><th scope="row">Technical logs</th><td>Internal IDs, event, reason and error codes, counts, job and entity types, and the Forge environment only.</td></tr>
         <tr><th scope="row">Data residency</th><td>Follows your Jira site's pinned location.</td></tr>
         <tr><th scope="row">After uninstall</th><td>Atlassian deletes stored data after up to 28 days.</td></tr>
         <tr><th scope="row">Security contact</th><td><a href="mailto:support@gabbroapps.com">support@gabbroapps.com</a>, "Security" in the subject. First reply within 24 hours.</td></tr>
@@ -63,13 +63,13 @@
 
   <h2>Data we keep</h2>
   <p>The App never stores account IDs, people's names, or email addresses. It stores sync rules, numeric ID maps, a short activity history, and the status of background jobs. Our <a href="../privacy/">Privacy Policy</a> lists every field.</p>
-  <p>The App's technical logs in Forge contain only internal IDs, event and error codes, counts, and the Forge environment. They never include account IDs, people's names, email addresses, version or component names, Jira error messages, or Jira responses.</p>
+  <p>The App's technical logs in Forge contain only internal IDs, event, reason and error codes (an error's type, never its message), counts, retry numbers, job and entity types, and the Forge environment. They never include account IDs, people's names, email addresses, version or component names, Jira error messages, or Jira responses.</p>
   <p>When the App is uninstalled, Atlassian deletes its stored data after up to 28 days (<a href="https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/">Forge hosted storage data lifecycle</a>).</p>
 
   <h2>Safe changes by design</h2>
   <ul>
     <li>New sync rules start paused, and saving a rule never changes a target project.</li>
-    <li>Deletions are off by default, and the App deletes only versions and components that it linked itself. An active rule pauses when deletions are turned on, and also when, with deletions on, a target or a type is added or the name filter is widened, so an administrator can review what would be deleted first.</li>
+    <li>Deletions are off by default, and the App deletes only versions and components that it linked itself, including any that an administrator chose to adopt in a manual run. An active rule pauses when deletions are turned on, and also when, with deletions on, a target or a type is added or the name filter is widened, so an administrator can review what would be deleted first. Turning on a rule that propagates deletes asks for confirmation.</li>
     <li>The App never reads or copies people: a component whose default assignee is its component lead is copied with the project default instead.</li>
   </ul>
 

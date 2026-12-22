@@ -18,7 +18,7 @@
 <main class="prose"><div class="wrap">
   <h1>Gabbro Strata: Master Project Sync for Jira</h1>
   <p class="lead">Setup and usage guide. Gabbro copies versions and components from one master Jira project to up to 50 target projects.</p>
-  <p class="meta">Last updated: December 19, 2026</p>
+  <p class="meta">Last updated: December 21, 2026</p>
 
   <section class="card toc">
     <h2>Contents</h2>
@@ -71,7 +71,7 @@
     <li><strong>Target projects:</strong> up to 50 projects that receive the copies.</li>
     <li><strong>Sync type:</strong> versions, components, or both.</li>
     <li><strong>Name pattern (optional):</strong> a filter on names that accepts only the wildcards <code>*</code> and <code>?</code>, up to 100 characters, for example <code>v2.*</code>. It is saved exactly as you type it, so please don't put personal information in it.</li>
-    <li><strong>Delete propagation:</strong> off by default. When it is on, Gabbro deletes in the targets only the items it linked itself (including items it adopted, see <a href="#adopt-existing">Adopt Existing</a>), never other versions or components there. An active rule pauses automatically when you turn it on, and also when, with it already on, you add a target, add a type (versions or components), or change the name pattern so that more names can match. You can then check in a Dry-Run what would be deleted before you turn the rule back on.</li>
+    <li><strong>Delete propagation:</strong> off by default. When it is on, Gabbro deletes in the targets only the items it linked itself (including items it adopted, see <a href="#adopt-existing">Adopt Existing</a>), never other versions or components there. An active rule pauses automatically when you turn it on, and also when, with it already on, you add a target, add a type (versions or components), or change the name pattern so that more names can match. You can then check in a Dry-Run what would be deleted before you turn the rule back on. When you turn on a rule that propagates deletes, Gabbro asks you to confirm with <em>Activate, including deletes</em>; until then the rule stays paused.</li>
     <li><strong>On or off:</strong> whether the rule is active. New rules start off.</li>
   </ul>
 
@@ -126,11 +126,11 @@
     <li>Preflight and Dry-Run: 25 seconds, up to 6 targets at a time. Targets that don't fit are shown as pending.</li>
     <li>When Jira is busy (429 or 5xx responses), Gabbro retries up to 3 times on screen and up to 5 times in background syncs.</li>
     <li>A background job that makes no progress for 16 minutes is shown as stalled (<code>STALE</code>).</li>
-    <li>Activity history: the last 100 events, with up to 25 per target in each job.</li>
+    <li>Activity history: the page shows the last 100 events, with up to 25 per target in each job.</li>
   </ul>
 
   <h2 id="activity">7. Activity history</h2>
-  <p>The activity history keeps at most the last 100 events. Each event has:</p>
+  <p>The Activity Log shows at most the last 100 events. A few older events can stay in storage for a while, until the daily cleanup deletes them. Each event has:</p>
   <ul>
     <li>Its date and time, and the rule.</li>
     <li>Whether it is about a version or a component, and its name.</li>

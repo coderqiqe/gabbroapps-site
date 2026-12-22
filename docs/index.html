@@ -18,7 +18,7 @@
 <main class="prose"><div class="wrap">
   <h1>Gabbro Strata: Master Project Sync for Jira</h1>
   <p class="lead">Setup and usage guide. Gabbro copies versions and components from one master Jira project to up to 50 target projects.</p>
-  <p class="meta">Last updated: December 21, 2026</p>
+  <p class="meta">Last updated: December 22, 2026</p>
 
   <section class="card toc">
     <h2>Contents</h2>
@@ -110,7 +110,7 @@
     <li><strong>Versions:</strong> name, description, start date, release date, and whether the version is released or archived.</li>
     <li><strong>Components:</strong> name, description, and the type of default assignee (project default, unassigned, or project lead).</li>
   </ul>
-  <p>Gabbro never reads or copies people. A component whose default assignee is the component lead is copied with the project default instead, and the activity history notes it with <code>ASSIGNEE_DEGRADED</code>.</p>
+  <p>Gabbro never copies, logs or stores people. A component whose default assignee is the component lead is copied with the project default instead, and the activity history notes it with <code>ASSIGNEE_DEGRADED</code>.</p>
   <p>If a target already has a version or component with the same name that Gabbro didn't link, Gabbro blocks that copy and reports it, unless you turn on <a href="#adopt-existing">Adopt Existing</a> for that run.</p>
 
   <h2 id="daily-check">5. The daily check</h2>

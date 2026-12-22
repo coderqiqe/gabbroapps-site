@@ -16,7 +16,7 @@
 </div></header>
 <main class="prose"><div class="wrap">
   <h1>Security</h1>
-  <p class="meta">Last updated: December 21, 2026</p>
+  <p class="meta">Last updated: December 22, 2026</p>
 
   <p>This page describes how <strong>Gabbro Strata: Master Project Sync for Jira</strong> (the "App") protects your data, and how to report a security issue.</p>
 
@@ -70,7 +70,7 @@
   <ul>
     <li>New sync rules start paused, and saving a rule never changes a target project.</li>
     <li>Deletions are off by default, and the App deletes only versions and components that it linked itself, including any that an administrator chose to adopt in a manual run. An active rule pauses when deletions are turned on, and also when, with deletions on, a target or a type is added or the name filter is widened, so an administrator can review what would be deleted first. Turning on a rule that propagates deletes asks for confirmation.</li>
-    <li>The App never reads or copies people: a component whose default assignee is its component lead is copied with the project default instead.</li>
+    <li>The App never copies, logs or stores people: a component whose default assignee is its component lead is copied with the project default instead.</li>
   </ul>
 
   <h2>Security incidents</h2>
